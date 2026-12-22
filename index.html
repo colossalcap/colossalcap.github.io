@@ -75,11 +75,12 @@
 
     /* Pinned scenes. Without motion they are ordinary sections in their final state. */
     .stage { padding-block: clamp(4rem, 9vw, 7rem); }
-    .motion .scene { height: 420vh; }
+    .motion .scene { height: 200vh; }
+    .motion .car-scene { height: 180vh; }
     .motion .scene .stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding-block: calc(var(--nav) + 1.5rem) 1.5rem; display: grid; align-content: center; overflow: hidden; }
     .beats { list-style: none; margin: 1.25rem 0 0; padding: 0; font-size: clamp(1.15rem, 1rem + .7vw, 1.6rem); line-height: 1.35; }
     .motion .beats { display: grid; }
-    .motion .beats li { grid-area: 1 / 1; opacity: 0; transform: translateY(.6rem); transition: opacity .35s, transform .35s; max-width: 40ch; }
+    .motion .beats li { grid-area: 1 / 1; opacity: 0; transform: translateY(.6rem); transition: opacity .18s, transform .18s; max-width: 40ch; }
     .motion .beats li.on { opacity: 1; transform: none; }
 
     /* Lifeboat */
@@ -434,7 +435,8 @@
     const grow = [...document.querySelectorAll('.grow')];
 
     const beat = (id, n) => [...$(id).children].forEach((li, i) => li.classList.toggle('on', i === n));
-    const pinned = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+    // Starts while the scene is still sliding in, so it is already moving when it locks
+    const pinned = (el) => { const r = el.getBoundingClientRect(), lead = innerHeight * .4; return clamp((lead - r.top) / (r.height - innerHeight + lead)); };
     // 0 when the element's top enters the bottom of the screen, 1 once it has risen by `span` of the screen
     const entered = (el, span = .7, from = 0) => clamp((innerHeight - el.getBoundingClientRect().top) / (innerHeight * span) - from);
 
@@ -449,14 +451,14 @@
       for (let i = 0; i < words.length; i++) words[i].style.opacity = clamp(lit - i, .16, 1);
 
       // Lifeboat: scroll through six minutes of the experiment
-      const t = 60 + 300 * clamp((pinned($('scene-lifeboat')) - .04) / .88), i = Math.min(60, Math.floor((t - 60) / 5));
+      const t = 60 + 300 * clamp(pinned($('scene-lifeboat')) / .92), i = Math.min(60, Math.floor((t - 60) / 5));
       $('wipe-rect').setAttribute('width', 10 + (t - 60) / 300 * 980 + 3);
       $('n-boat').textContent = Math.round(boat[i]);
       $('n-base').textContent = Math.round(base[i]);
       beat('boat-beats', t < 90 ? 0 : t < 150 ? 1 : t < 227 ? 2 : t < 313 ? 3 : 4);
 
       // PicoCar: scroll to drive
-      const at = driveLength * clamp(.12 + pinned($('scene-car')) * .8);
+      const at = driveLength * clamp(.06 + pinned($('scene-car')) * .88);
       const a = drive.getPointAtLength(at - 2), b = drive.getPointAtLength(at + 2);
       $('car-pos').setAttribute('transform', `translate(${b.x} ${b.y}) rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI})`);
       const view = innerWidth < 720 ? 560 : 1200;
