@@ -2,4 +2,9 @@
 
 Source for my personal site, live at **https://colossalcap.github.io**.
 
-Plain HTML and CSS with no framework, build step or JavaScript. It supports light and dark mode automatically, works with keyboard and screen readers, and stays readable at 200% zoom.
+One HTML file with plain CSS and JavaScript. There is no framework and no build step to run. The
+scroll scenes use real data: the Lifeboat chart plots the average of three AWS test runs. If your
+device asks for reduced motion, every section shows in its finished state instead.
+
+The typeface is [Sofia Sans](https://github.com/lettersoup/Sofia-Sans), under the SIL Open Font
+License in `fonts/OFL.txt`.
