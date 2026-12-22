@@ -447,7 +447,7 @@
 
       // The introduction lights up word by word
       const r = say.getBoundingClientRect(), words = say.children;
-      const lit = clamp((innerHeight * .85 - r.top) / (r.height + innerHeight * .3)) * (words.length + 4);
+      const lit = clamp((innerHeight * .95 - r.top) / (r.height + innerHeight * .1)) * (words.length + 4);
       for (let i = 0; i < words.length; i++) words[i].style.opacity = clamp(lit - i, .16, 1);
 
       // Lifeboat: scroll through six minutes of the experiment
