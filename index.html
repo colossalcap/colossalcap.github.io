@@ -259,7 +259,7 @@
             <p>Lifeboat is a Kubernetes controller. It listens to flood alerts, rainfall data and its own traffic forecast. When two of the three agree, it pauses less important work to make space. If the active controller crashes, a standby finishes the plan.</p>
             <p>In a team of five, I built the three-server setup on AWS, one-command deploys, live warning feeds and CI, plus the scripts that ran and measured the experiment above. The lines are averages of three runs.</p>
             <p class="soft">Python, Kubernetes, AWS, Prometheus and Grafana</p>
-            <ul class="links"><li><a href="https://github.com/aarrcane/lifeboat">See the Lifeboat code</a></li></ul>
+            <ul class="links"><li><a href="https://github.com/colossalcap/lifeboat">See the Lifeboat code</a></li></ul>
           </div>
           <figure class="grow">
             <a href="img/lifeboat-architecture.webp"><img src="img/lifeboat-architecture.webp" width="1415" height="640" loading="lazy" alt="Lifeboat architecture: three warning sources vote on a level, a planner decides what to pause, and the active executor carries out the plan while a standby waits."></a>
@@ -299,7 +299,7 @@
             <ul class="links">
               <li><a href="https://youtu.be/GweIDDofwxg">Watch it read a barcode</a></li>
               <li><a href="https://youtu.be/9nU9wnezGOc">Watch it go around a bottle</a></li>
-              <li><a href="https://github.com/BlackberryDealer/INF2004_Project">See the PicoCar code</a></li>
+              <li><a href="https://github.com/colossalcap/picocar">See the PicoCar code</a></li>
             </ul>
           </div>
           <figure id="packing">
@@ -323,7 +323,7 @@
             <p>A two-person buildathon entry in Rust. It reads messy events and ad clicks, works out which IDs belong to the same person, and credits each visit to the right ad. Entries were ranked on speed, and the answer had to be exactly right.</p>
             <p>My teammate wrote the first version and much of the parser. I worked on smaller records for removing duplicates, writes that skip the CPU cache, and a compressor for the output. The time above is our final entry on the practice board, where scores vary between runs.</p>
             <p class="soft">Rust, SIMD, Parquet and Docker</p>
-            <ul class="links"><li><a href="https://github.com/Wamadx/Shopppppping_ssesh1/tree/hanzalah/v5-linkprefetch">See the Shopping Sessions code</a></li></ul>
+            <ul class="links"><li><a href="https://github.com/colossalcap/shopping-sessions">See the Shopping Sessions code</a></li></ul>
           </div>
           <figure>
             <div class="sizes" id="sizes">
@@ -367,7 +367,7 @@
     <section class="more wrap" aria-labelledby="more-title" style="padding-top:0">
       <h2 class="huge" id="more-title">More projects</h2>
       <ul>
-        <li><h3>SetSense</h3><p>A phone app prototype for people who train alone at the gym, built with React. In a team project, I built onboarding, workout logs and plate progress.</p></li>
+        <li><h3><a href="https://github.com/colossalcap/setsense">SetSense</a></h3><p>A phone app prototype for people who train alone at the gym, built with React. In a team project, I built onboarding, workout logs and plate progress.</p></li>
         <li><h3><a href="https://github.com/colossalcap/dsa-airline-project">Airline route finder</a></h3><p>Finds cheapest and alternative routes across 3,425 airports. My custom search queue was slower on small graphs and 1.74 times faster at 100,000 nodes.</p></li>
         <li><h3><a href="https://github.com/AfifLotfi/OS-Grp-10">USB activity driver</a></h3><p>A Linux kernel module that logs file activity on USB drives and flags mass copying. I made 20 of 26 commits, including the end-to-end tests.</p></li>
         <li><h3><a href="https://github.com/BlackberryDealer/Sims-CLI-game">SimCLI</a></h3><p>A life simulation game for the terminal, in Java. I split up an oversized game engine class and added unit tests and CI.</p></li>
