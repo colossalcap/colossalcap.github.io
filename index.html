@@ -88,7 +88,7 @@
     .tally { display: flex; gap: clamp(2rem, 8vw, 7rem); margin-top: clamp(1rem, 3vh, 2.25rem); }
     .tally div { line-height: 1.2; color: var(--foam); }
     .tally b { display: block; font-size: clamp(4rem, 11vw, 8.5rem); line-height: .9; letter-spacing: -.05em; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .tally .l b { color: var(--buoy); } .tally .s b { color: var(--foam); }
+    .tally .l b { color: var(--buoy); }
     #surge { width: 100%; height: auto; margin-top: 1.25rem; overflow: visible; }
     #surge path { fill: none; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
     #surge .s { stroke: #5f8d98; } #surge .l { stroke: var(--buoy); }
@@ -492,9 +492,9 @@
 
     // Tic-tac-toe: same alpha-beta search as the C version
     const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-    const boardEl = document.getElementById('board');
-    const statusEl = document.getElementById('status');
-    const scoreEl = document.getElementById('score');
+    const boardEl = $('board');
+    const statusEl = $('status');
+    const scoreEl = $('score');
     const score = { you: 0, ai: 0, draw: 0 };
     let cells, over;
 
@@ -582,7 +582,7 @@
       btn.addEventListener('click', () => play(i));
       boardEl.append(btn);
     }
-    document.getElementById('reset').addEventListener('click', reset);
+    $('reset').addEventListener('click', reset);
     reset();
   </script>
 </body>
